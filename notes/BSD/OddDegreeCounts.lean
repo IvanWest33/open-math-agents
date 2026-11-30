@@ -7,7 +7,7 @@ namespace CoprimeDegree
 
 variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
 
-private theorem unscale {d m : ℕ} (cop : d.Coprime m) {x : A} (hx : m • x = 0) :
+theorem unscale {d m : ℕ} (cop : d.Coprime m) {x : A} (hx : m • x = 0) :
     d.gcdA m • (d • x) = x := by
   have one := Nat.gcd_eq_gcd_ab d m
   rw [cop.gcd_eq_one] at one
@@ -38,16 +38,16 @@ theorem tors_card (f : A →+ B) (g : B →+ A) {d m : ℕ} (cop : d.Coprime m)
 abbrev mult (A : Type*) [AddCommGroup A] (m : ℕ) := (nsmulAddMonoidHom m : A →+ A).range
 abbrev Mod (A : Type*) [AddCommGroup A] (m : ℕ) := A ⧸ mult A m
 
-private def onMod (f : A →+ B) (m : ℕ) : Mod A m →+ Mod B m :=
+def onMod (f : A →+ B) (m : ℕ) : Mod A m →+ Mod B m :=
   QuotientAddGroup.map _ _ f (by rintro _ ⟨x, rfl⟩; exact ⟨f x, (f.map_nsmul m x).symm⟩)
 
-private theorem killed (m : ℕ) (x : Mod A m) : m • x = 0 := by
+theorem killed (m : ℕ) (x : Mod A m) : m • x = 0 := by
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk'_surjective (mult A m) x
   rw [← map_nsmul]
   apply (QuotientAddGroup.eq_zero_iff _).mpr
   exact ⟨x, rfl⟩
 
-private theorem composite (f : A →+ B) (g : B →+ A) {d : ℕ} (gf : ∀ x, g (f x) = d • x)
+theorem composite (f : A →+ B) (g : B →+ A) {d : ℕ} (gf : ∀ x, g (f x) = d • x)
     (m : ℕ) (x : Mod A m) : onMod g m (onMod f m x) = d • x := by
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk'_surjective (mult A m) x
   rw [← map_nsmul]
